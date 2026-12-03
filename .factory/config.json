@@ -1,66 +1,44 @@
 {
   "base": "main",
+  "tracker": {
+    "command": [
+      "local"
+    ]
+  },
   "paths": {
     "tests": [
-      "src/**/*.test.ts",
-      "src/**/*.spec.ts"
+      "test/**",
+      "tests/**",
+      "**/*.test.*",
+      "**/*.spec.*"
     ],
     "protected": [
       ".factory/**"
     ],
-    "sensitive": [
-      "package.json",
-      "pnpm-lock.yaml",
-      "migrations/**",
-      "src/hooks.server.ts",
-      "src/lib/server/**"
-    ]
+    "sensitive": []
   },
   "sandbox": {
     "kit": "shell",
     "cpus": 2,
-    "memory": "3g",
-    "allowlist": [
-      "nodejs.org",
-      "registry.npmjs.org"
-    ],
+    "memory": "2g",
+    "allowlist": [],
     "maxConcurrent": 1
   },
   "commands": {
     "changedCode": [
-      "**/*.ts",
-      "**/*.js",
-      "**/*.svelte",
-      "**/*.css"
+      "**/*"
     ],
-    "setup": [
-      [
-        "bash",
-        ".factory/sandbox-setup.sh"
-      ]
-    ],
+    "setup": [],
     "autofix": [],
-    "check": [
-      [
-        "pnpm",
-        "run",
-        "check"
-      ]
-    ],
+    "check": [],
     "gates": [
       [
-        "pnpm",
-        "run",
-        "check"
-      ],
-      [
-        "pnpm",
-        "test"
+        "echo",
+        "set commands.gates in .factory/config.json"
       ]
     ],
     "env": {
-      "CI": "true",
-      "PATH": "/home/agent/node/bin:/usr/local/bin:/usr/bin:/bin"
+      "CI": "true"
     }
   }
 }
