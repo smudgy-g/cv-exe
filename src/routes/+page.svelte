@@ -88,9 +88,9 @@
   </form>
 
   {#if busy}
-    <div class="card">
+    <div class="loading-overlay" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
       <h2>{t("progress.title")}</h2>
-      <div class="busy"><div></div></div>
       <p class="hint" style="margin:10px 0 0">
         {t("working")} · {formatClock(elapsedSeconds)}{charactersWritten
           ? ` · ${charactersWritten.toLocaleString()}`

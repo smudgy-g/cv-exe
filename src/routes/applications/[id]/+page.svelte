@@ -394,12 +394,15 @@
     <p class="hint">{t("regen.hint")}</p>
   </form>
   {#if regenerating}
-    <div class="busy"><div></div></div>
-    <p class="hint" style="margin:10px 0 0">
-      {t("working")}{charactersWritten
-        ? ` · ${charactersWritten.toLocaleString()}`
-        : ""}
-    </p>
+    <div class="loading-overlay" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2>{t("progress.title")}</h2>
+      <p class="hint" style="margin:10px 0 0">
+        {t("working")}{charactersWritten
+          ? ` · ${charactersWritten.toLocaleString()}`
+          : ""}
+      </p>
+    </div>
   {/if}
 </div>
 
@@ -626,7 +629,7 @@
   </header>
   <div class="drawer-body">
     {#if enhanceState === "writing"}
-      <div class="busy"><div></div></div>
+      <div class="spinner" aria-hidden="true"></div>
       <p class="hint">{t("enh.writing")}</p>
     {:else if proposals.length}
       <p class="hint">{t("enh.review")}</p>
