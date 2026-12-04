@@ -3,6 +3,7 @@
   import { debounce } from "#lib/api.js";
   import { t } from "#lib/i18n.svelte.js";
   import { PROFILE_FIELDS } from "#lib/records.js";
+  import { showToast } from "#lib/toast.svelte.js";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
@@ -17,7 +18,7 @@
     ),
   );
 
-  let saveState = $state<"" | "saving" | "saved" | "error">("");
+  let saveState = $state<"" | "saving" | "saved">("");
 
   const save = debounce(async () => {
     saveState = "saving";
@@ -28,7 +29,12 @@
       body: JSON.stringify(profile),
     }).catch(() => null);
 
-    saveState = response?.ok ? "saved" : "error";
+    if (response?.ok) {
+      saveState = "saved";
+    } else {
+      saveState = "";
+      showToast(t("save.err"));
+    }
   }, 700);
 </script>
 
@@ -37,17 +43,12 @@
 <section class="narrow" oninput={save}>
   <p class="pageintro">
     <span>{t("profile.intro")}</span>
-    <span
-      class={saveState === "error" ? "status err" : "saved"}
-      aria-live="polite"
-    >
+    <span class="saved" aria-live="polite">
       {saveState === "saving"
         ? t("saving")
         : saveState === "saved"
           ? t("saved")
-          : saveState === "error"
-            ? t("save.err")
-            : ""}
+          : ""}
     </span>
   </p>
   <div class="card">

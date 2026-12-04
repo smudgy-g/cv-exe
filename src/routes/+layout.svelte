@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
+	import Toast from '#lib/Toast.svelte';
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
 	import { untrack } from 'svelte';
@@ -82,6 +83,8 @@
 		{@render children()}
 	</main>
 </div>
+
+<Toast />
 
 <!-- Filled with the CV or letter just before printing (PDF) -->
 <div id="print" class="doc"></div>

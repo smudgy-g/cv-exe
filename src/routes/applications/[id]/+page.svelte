@@ -22,6 +22,7 @@
     type Theme,
   } from "#lib/api.js";
   import { i18n, t } from "#lib/i18n.svelte.js";
+  import { dismissToast, showToast } from "#lib/toast.svelte.js";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
@@ -193,12 +194,11 @@
   // Same ad and language, fresh generation from the current profile; the result is a new application.
   let instructions = $state("");
   let regenerating = $state(false);
-  let regenerateError = $state("");
   let charactersWritten = $state(0);
 
   async function regenerate() {
+    dismissToast();
     regenerating = true;
-    regenerateError = "";
     charactersWritten = 0;
 
     const outcome = await generateApplication(
@@ -214,7 +214,7 @@
       return goto(`/applications/${outcome.id}`);
     }
 
-    regenerateError = outcome.error;
+    showToast(outcome.error);
   }
 
   // "Enhance CV": in the "Missing from your CV" card the user ticks keywords and requirements they really have.
@@ -387,9 +387,6 @@
     ></textarea>
     <div class="row">
       <button class="btn" disabled={regenerating}>{t("regen.go")}</button>
-      <span class="status" class:err={regenerateError} role="status"
-        >{regenerateError}</span
-      >
     </div>
     <p class="hint">{t("regen.hint")}</p>
   </form>

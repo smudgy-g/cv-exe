@@ -2,6 +2,7 @@
   import { goto } from "$app/navigation";
   import { generateApplication } from "#lib/api.js";
   import { t } from "#lib/i18n.svelte.js";
+  import { dismissToast, showToast } from "#lib/toast.svelte.js";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
@@ -10,12 +11,11 @@
   let notes = $state("");
   let language = $state<"auto" | "fr" | "en">("auto");
   let busy = $state(false);
-  let errorMessage = $state("");
   let elapsedSeconds = $state(0);
   let charactersWritten = $state(0);
 
   async function generate() {
-    errorMessage = "";
+    dismissToast();
     busy = true;
     elapsedSeconds = 0;
     charactersWritten = 0;
@@ -35,7 +35,7 @@
 
       if ("id" in outcome) return goto(`/applications/${outcome.id}`);
 
-      errorMessage = outcome.error;
+      showToast(outcome.error);
     } finally {
       clearInterval(timer);
       busy = false;
@@ -81,9 +81,6 @@
         <option value="en">English</option>
       </select>
       <button class="btn" disabled={busy}>{t("go")}</button>
-      <span class="status" class:err={errorMessage} role="status"
-        >{errorMessage}</span
-      >
     </div>
   </form>
 
