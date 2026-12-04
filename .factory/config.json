@@ -1,0 +1,69 @@
+{
+  "base": "main",
+  "tracker": {
+    "command": [
+      "local"
+    ]
+  },
+  "paths": {
+    "tests": [
+      "test/**",
+      "tests/**",
+      "**/*.test.*",
+      "**/*.spec.*"
+    ],
+    "protected": [
+      ".factory/**"
+    ],
+    "sensitive": []
+  },
+  "sandbox": {
+    "kit": "shell",
+    "cpus": 2,
+    "memory": "2g",
+    "allowlist": [
+      "nodejs.org",
+      "registry.npmjs.org",
+      "mcr.microsoft.com",
+      "westeurope.data.mcr.microsoft.com"
+    ],
+    "maxConcurrent": 1
+  },
+  "commands": {
+    "changedCode": [
+      "**/*"
+    ],
+    "setup": [
+      [
+        "bash",
+        ".factory/sandbox-setup.sh"
+      ]
+    ],
+    "autofix": [],
+    "check": [
+      [
+        "pnpm",
+        "run",
+        "check"
+      ]
+    ],
+    "gates": [
+      [
+        "pnpm",
+        "test"
+      ]
+    ],
+    "env": {
+      "CI": "true",
+      "PATH": "/home/agent/node/bin:/home/agent/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    }
+  },
+  "editor": [
+    "xdg-terminal-exec",
+    "nvim",
+    "--clean"
+  ],
+  "acceptance": {
+    "assets": ".factory/assets"
+  }
+}

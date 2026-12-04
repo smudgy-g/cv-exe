@@ -1,0 +1,34 @@
+- name: shared CV logic
+  path: src/lib/core.ts
+  use: Redact personal details, restore placeholders, measure keyword coverage and bullet quality, or insert reviewed profile additions in browser or server code.
+- name: record validation
+  path: src/lib/records.ts
+  use: Share profile and application shapes and validate incoming profile, application, edit, and enhancement data; invalid input raises Invalid.
+- name: document rendering
+  path: src/lib/render.ts
+  use: Render AI results as escaped, localized CV and cover-letter HTML and access shared result types and headings.
+- name: application data access
+  path: src/lib/server/data.ts
+  use: Read and save profiles and applications, list history, or import and delete records with queries scoped to a user ID.
+- name: database client
+  path: src/lib/server/db.ts
+  use: Use the parameterized Neon SQL tagged template for server-side database queries.
+  not: Profile and application operations already provided by src/lib/server/data.ts.
+- name: API request helpers
+  path: src/lib/server/http.ts
+  use: Obtain the signed-in user ID, parse and validate JSON request bodies, and reject invalid UUIDs in server endpoints.
+- name: AI client and prompts
+  path: src/lib/server/ai.ts
+  use: Build generation or enhancement prompts and stream OpenRouter completions with progress and AI error handling; redact personal data before calling it.
+- name: authentication
+  path: src/lib/server/auth.ts
+  use: Access the Neon Auth server, current session user, or same-domain authentication proxy.
+- name: browser API helpers
+  path: src/lib/api.ts
+  use: Consume the streamed application generation API, translate server errors, debounce actions, or access per-device model and document theme settings.
+- name: localization
+  path: src/lib/i18n.svelte.ts
+  use: Reuse the reactive page-language setting and translations for UI text.
+- name: print documents
+  path: src/lib/print.ts
+  use: Reuse the document print and PDF workflow rather than building another browser printing path.
