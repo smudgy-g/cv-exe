@@ -1,6 +1,6 @@
 // Neon Auth for SvelteKit: the only file that knows which auth provider we use.
 // Built on @neon/auth/server, the toolkit Neon provides for frameworks without an official adapter.
-import { createAuthServer, handleAuthProxyRequest } from '@neon/auth/server';
+import { createAuthServer } from '@neon/auth/server';
 import { getRequestEvent } from '$app/server';
 import { NEON_AUTH_BASE_URL, NEON_AUTH_COOKIE_SECRET } from '$app/env/private';
 
@@ -21,10 +21,6 @@ export const auth = createAuthServer({
 		};
 	}
 });
-
-/** Proxies browser-side auth calls (/api/auth/*) to Neon Auth, so cookies belong to our domain. */
-export const proxyAuthRequest = (request: Request, path: string) =>
-	handleAuthProxyRequest({ request, path, baseUrl: NEON_AUTH_BASE_URL, cookieSecret: NEON_AUTH_COOKIE_SECRET, sameSite: 'lax' });
 
 export type User = { id: string; email: string; name: string };
 

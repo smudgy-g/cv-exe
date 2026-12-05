@@ -23,18 +23,4 @@ export const actions: Actions = {
 
     redirect(303, "/");
   },
-  // ponytail: open sign-up for the trial; restrict to an allowlist before going live.
-  signUp: async ({ request }) => {
-    const { email, password } = readCredentials(await request.formData());
-    const { error } = await auth.signUp.email({
-      email,
-      password,
-      name: email.split("@")[0],
-    });
-
-    if (error)
-      return fail(400, { email, error: error.message || "Sign-up failed" });
-
-    redirect(303, "/");
-  },
 };

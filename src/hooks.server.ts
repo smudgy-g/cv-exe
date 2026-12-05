@@ -3,7 +3,7 @@ import type { Handle } from "@sveltejs/kit/hooks";
 import { currentUser } from "#lib/server/auth.js";
 import { pickLang } from "#lib/i18n.svelte.js";
 
-const PUBLIC_PATHS = ["/auth/", "/api/auth/"];
+const PUBLIC_PATHS = ["/auth/"];
 
 export const handle: Handle = async ({ event, resolve }) => {
   event.locals.ui = pickLang(
